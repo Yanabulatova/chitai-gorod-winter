@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light" data-weather="snow">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Читай-город — книжный магазин и подарки. Зимняя коллекция 2026: новинки, хиты продаж, скидки до 20%. Купить книги с доставкой по России." />
+  <meta name="theme-color" content="#0b7a53" />
+  <title>Читай-город — Зимняя коллекция 2026 | Книги и подарки</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❄️</text></svg>" />
+</head>
+<body>
+
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <canvas class="confetti-canvas" id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Шапка -->
+  <header class="header" id="header">
+    <div class="container header__panel">
+      <a href="#top" class="logo" aria-label="Читай-город — на главную">
+        <span class="logo__text">ЧИТАЙ<br>ГОРОД</span>
+      </a>
+
+      <a class="catalog-btn" href="https://www.chitai-gorod.ru/catalog/books" target="_blank" rel="noopener">
+        <span class="catalog-btn__icon">📖</span> Каталог
+      </a>
+
+      <div class="search" id="searchWrap">
+        <input type="search" id="searchInput" placeholder="Поиск книг…" aria-label="Поиск книг" autocomplete="off" />
+        <button class="search__btn" type="button" aria-label="Найти">🔍</button>
+        <div class="search__dropdown" id="searchDropdown" role="listbox"></div>
+      </div>
+
+      <div class="header__icons">
+        <button class="head-icon" id="cartBtn" type="button">
+          <span class="head-icon__glyph">🛍</span>
+          <span>Корзина</span>
+          <em class="badge-count" id="cartCount" data-zero="true">0</em>
+        </button>
+        <button class="burger" id="burger" aria-label="Меню" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero" id="hero">
+      <div class="hero__snow" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <h1>Книжный домик<br>чудес и подарков</h1>
+          <p class="hero__lead">
+            Зимняя коллекция 2026: каждый день новое окошко, игра и подарок от Читай-города.
+          </p>
+          <div class="hero__badges">
+            <span class="pill pill--berry">до 10 января</span>
+            <span class="pill pill--white">❄ Зимняя коллекция</span>
+          </div>
+
+          <div class="countdown" id="countdown">
+            <div class="countdown__item"><strong id="cdDays">00</strong><span>дней</span></div>
+            <div class="countdown__item"><strong id="cdHours">00</strong><span>часов</span></div>
+            <div class="countdown__item"><strong id="cdMin">00</strong><span>минут</span></div>
+            <div class="countdown__item"><strong id="cdSec">00</strong><span>секунд</span></div>
+            <p class="countdown__label">до Нового года</p>
+          </div>
+
+          <div class="hero__cta">
+            <a class="btn btn--white" href="https://www.chitai-gorod.ru/" target="_blank" rel="noopener">Подробнее</a>
+            <a class="btn btn--outline" href="#gifts">🎁 Выбрать подарок</a>
+          </div>
+        </div>
+
+        <div class="hero__cards">
+          <article class="side-card">
+            <span class="side-card__logo">КНИГОЛ♥В</span>
+            <h3>Войдите на сайт</h3>
+            <p>Получайте кешбэк до 20% с каждой покупки</p>
+            <a class="btn btn--lav" href="https://www.chitai-gorod.ru/bonus-program" target="_blank" rel="noopener">
+              Войти или зарегистрироваться
+            </a>
+          </article>
+
+          <article class="side-card side-card--gift">
+            <h3>Книга в подарок</h3>
+            <p>Выберите сюрприз, а мы сами доставим, куда нужно</p>
+            <a class="btn btn--lav" href="#gifts">Подробнее</a>
+          </article>
+        </div>
+      </div>
+      <div class="hero__wave" aria-hidden="true"></div>
+    </section>
+
+    <!-- Быстрые плашки -->
+    <section class="quick-links">
+      <div class="container quick-links__inner">
+        <a class="quick-pill" href="https://www.chitai-gorod.ru/" target="_blank" rel="noopener">🎙 Встречи и события</a>
+        <a class="quick-pill" href="#gifts">🎁 Гид по подаркам</a>
+        <a class="quick-pill" href="https://www.chitai-gorod.ru/catalog/books" target="_blank" rel="noopener">📚 30 книг, которые нужно прочитать</a>
+        <a class="quick-pill quick-pill--more" href="#new">•••</a>
+      </div>
+    </section>
+
+    <!-- Акции -->
+    <section class="section" id="sale">
+      <div class="container">
+        <div class="section__head">
+          <h2>Акции и предложения</h2>
+          <a class="link-arrow" href="https://www.chitai-gorod.ru/promotions" target="_blank" rel="noopener">Смотреть все →</a>
+        </div>
+        <div class="carousel" id="promoCarousel">
+          <div class="carousel__track" id="promoTrack">
+            <article class="promo-card promo-card--lav">
+              <h3>Книголюб</h3>
+              <p>Кешбэк от 3 до 15% бонусами с каждой покупки в сети и на сайтах брендов.</p>
+              <a class="btn btn--dark" href="https://www.chitai-gorod.ru/bonus-program" target="_blank" rel="noopener">Войти</a>
+            </article>
+            <article class="promo-card promo-card--mint">
+              <h3>Я в магазине</h3>
+              <p>Найдите книгу на полке ближайшего магазина по карте.</p>
+              <a class="btn btn--dark" href="https://www.chitai-gorod.ru/stores" target="_blank" rel="noopener">Начать</a>
+            </article>
+            <article class="promo-card promo-card--peach">
+              <h3>Новогодний мерч</h3>
+              <p>Эксклюзивные открытки и закладки в подарок при покупке.</p>
+              <a class="btn btn--dark" href="https://www.chitai-gorod.ru/" target="_blank" rel="noopener">Подробнее</a>
+            </article>
+            <article class="promo-card promo-card--sky">
+              <h3>Доставка 0 ₽</h3>
+              <p>Бесплатный самовывоз из любого магазина сети.</p>
+              <a class="btn btn--dark" href="https://www.chitai-gorod.ru/delivery" target="_blank" rel="noopener">Условия</a>
+            </article>
+          </div>
+          <button class="carousel__nav carousel__nav--prev" id="carouselPrev" aria-label="Назад">‹</button>
+          <button class="carousel__nav carousel__nav--next" id="carouselNext" aria-label="Вперёд">›</button>
+          <div class="carousel__dots" id="carouselDots"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Новинки -->
+    <section class="section section--tinted" id="new">
+      <div class="container">
+        <div class="section__head">
+          <h2>Новинки <small class="section__count" id="newCount"></small></h2>
+          <a class="link-arrow" href="https://www.chitai-gorod.ru/novelty" target="_blank" rel="noopener">Смотреть все →</a>
+        </div>
+        <div class="books-grid" id="newGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Хиты продаж -->
+    <section class="section" id="hits">
+      <div class="container">
+        <div class="section__head">
+          <h2>Хиты продаж</h2>
+          <a class="link-arrow" href="https://www.chitai-gorod.ru/bestsell" target="_blank" rel="noopener">Смотреть все →</a>
+        </div>
+        <div class="books-grid" id="hitsGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Конструктор подарка -->
+    <section class="section section--tinted" id="gifts">
+      <div class="container">
+        <div class="section__head"><h2>Соберите подарок</h2></div>
+        <div class="gift-builder">
+          <div class="gift-builder__form">
+            <label for="budget">Бюджет подарка: <strong id="budgetValue">2 000 ₽</strong></label>
+            <input type="range" id="budget" min="500" max="5000" step="100" value="2000" />
+            <fieldset class="chips" id="occasionChips">
+              <legend>Повод</legend>
+              <label class="chip"><input type="radio" name="occasion" value="birthday" checked> День рождения</label>
+              <label class="chip"><input type="radio" name="occasion" value="newyear"> Новый год</label>
+              <label class="chip"><input type="radio" name="occasion" value="self"> Себе любимому</label>
+            </fieldset>
+            <button class="btn btn--primary" id="pickGift">Подобрать книги</button>
+          </div>
+          <div class="gift-builder__result" id="giftResult" aria-live="polite">
+            <p class="muted">Нажмите «Подобрать книги» — покажем подборку под ваш бюджет.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section__head"><h2>Частые вопросы</h2></div>
+        <div class="accordion" id="faqAccordion">
+          <div class="accordion__item">
+            <button class="accordion__btn" aria-expanded="false">Как получить подарок к заказу?<span class="accordion__icon">+</span></button>
+            <div class="accordion__panel"><p>Добавьте в корзину книгу с пометкой «Эксклюзив» — подарочная открытка и закладка придут автоматически.</p></div>
+          </div>
+          <div class="accordion__item">
+            <button class="accordion__btn" aria-expanded="false">Сколько идёт доставка зимой?<span class="accordion__icon">+</span></button>
+            <div class="accordion__panel"><p>По городу — 1–2 дня, по России — от 3 дней. Самовывоз из магазина доступен в день оформления заказа.</p></div>
+          </div>
+          <div class="accordion__item">
+            <button class="accordion__btn" aria-expanded="false">Можно ли вернуть книгу?<span class="accordion__icon">+</span></button>
+            <div class="accordion__panel"><p>Да, в течение 14 дней, если сохранился товарный вид и чек. Электронные книги возврату не подлежат.</p></div>
+          </div>
+          <div class="accordion__item">
+            <button class="accordion__btn" aria-expanded="false">Что такое «Книголюб»?<span class="accordion__icon">+</span></button>
+            <div class="accordion__panel"><p>Программа лояльности: кешбэк от 3 до 15% бонусами, 100 бонусов в день рождения, персональные скидки и предложения.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Подписка -->
+    <section class="section subscribe" id="subscribe">
+      <div class="container subscribe__inner">
+        <div class="subscribe__text">
+          <h2>Письмо Деду Морозу от книжного</h2>
+          <p>Подпишитесь на зимнюю рассылку: скидки до 20%, новинки и идеи подарков. Одно письмо в неделю — без спама.</p>
+        </div>
+        <form class="subscribe__form" id="subscribeForm" novalidate>
+          <div class="field">
+            <label for="email">Электронная почта</label>
+            <input type="email" id="email" name="email" placeholder="name@example.ru" autocomplete="email" required />
+            <small class="error" id="emailError" role="alert"></small>
+          </div>
+          <div class="field field--check">
+            <label class="checkbox">
+              <input type="checkbox" id="consent" name="consent" required />
+              <span class="checkbox__box" aria-hidden="true"></span>
+              <span class="checkbox__text">
+                Я согласен(а) на обработку персональных данных в соответствии с
+                <a href="https://www.chitai-gorod.ru/privacy" target="_blank" rel="noopener">Политикой конфиденциальности</a>
+                и даю согласие на получение рекламных рассылок.
+              </span>
+            </label>
+            <small class="error" id="consentError" role="alert"></small>
+          </div>
+          <button class="btn btn--primary btn--block" type="submit">Подписаться на рассылку</button>
+          <p class="form-note">Нажимая кнопку, вы подтверждаете согласие на обработку персональных данных.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Финальный CTA -->
+    <section class="cta-final">
+      <div class="container cta-final__inner">
+        <h2>Продолжите выбор в официальном магазине</h2>
+        <p>Более 2 миллионов книг, электронные и аудиокниги, канцелярия и подарки. Доставка по всей России.</p>
+        <a class="btn btn--white btn--big" href="https://www.chitai-gorod.ru/" target="_blank" rel="noopener">
+          Перейти на chitai-gorod.ru →
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Футер -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__col">
+        <a href="#top" class="logo logo--light"><span class="logo__text">ЧИТАЙ<br>ГОРОД</span></a>
+        <p class="footer__about">Книжный магазин и подарки. Зимняя коллекция 2026.</p>
+      </div>
+      <div class="footer__col">
+        <h4>Магазин</h4>
+        <a href="https://www.chitai-gorod.ru/catalog/books" target="_blank" rel="noopener">Книги</a>
+        <a href="https://www.chitai-gorod.ru/stores" target="_blank" rel="noopener">Магазины</a>
+        <a href="https://www.chitai-gorod.ru/promotions" target="_blank" rel="noopener">Акции</a>
+      </div>
+      <div class="footer__col">
+        <h4>Помощь</h4>
+        <a href="https://www.chitai-gorod.ru/delivery" target="_blank" rel="noopener">Доставка</a>
+        <a href="https://www.chitai-gorod.ru/help" target="_blank" rel="noopener">Вопросы и ответы</a>
+        <a href="https://www.chitai-gorod.ru/privacy" target="_blank" rel="noopener">Политика конфиденциальности</a>
+      </div>
+      <div class="footer__col">
+        <h4>Мы в сети</h4>
+        <a href="https://t.me/chitai_gorod" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://vk.com/chitai_gorod" target="_blank" rel="noopener">ВКонтакте</a>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>© 2026 Читай-город. Учебный демо-лендинг. Все права принадлежат их правообладателям.</p>
+    </div>
+  </footer>
+
+  <!-- Плавающая корзина -->
+  <aside class="cart-panel" id="cartPanel" aria-hidden="true">
+    <div class="cart-panel__head">
+      <strong>Корзина</strong>
+      <button class="cart-panel__close" id="cartClose" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="cart-panel__body" id="cartBody"></div>
+    <div class="cart-panel__foot">
+      <div class="cart-panel__total">Итого: <strong id="cartTotal">0 ₽</strong></div>
+      <a class="btn btn--primary btn--block" id="cartCheckout" href="https://www.chitai-gorod.ru/" target="_blank" rel="noopener">Оформить на сайте →</a>
+    </div>
+  </aside>
+
+  <!-- Модалка входа -->
+  <div class="modal" id="loginModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__content">
+      <button class="modal__close" data-close-modal aria-label="Закрыть">✕</button>
+      <h3 id="loginTitle">Вход в Книголюб</h3>
+      <p class="muted">Получите кешбэк до 20% с каждого заказа.</p>
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="loginEmail">Электронная почта</label>
+          <input type="email" id="loginEmail" placeholder="name@example.ru" required />
+        </div>
+        <div class="field">
+          <label for="loginPass">Пароль</label>
+          <input type="password" id="loginPass" placeholder="••••••••" required minlength="6" />
+        </div>
+        <label class="checkbox checkbox--small">
+          <input type="checkbox" id="loginConsent" required />
+          <span class="checkbox__box" aria-hidden="true"></span>
+          <span class="checkbox__text">Согласен(а) на обработку персональных данных</span>
+        </label>
+        <button class="btn btn--primary btn--block" type="submit">Войти</button>
+        <p class="form-note">Демо-режим: данные не отправляются на сервер.</p>
+      </form>
+    </div>
+  </div>
+
+  <button class="to-top" id="toTop" aria-label="Наверх">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
